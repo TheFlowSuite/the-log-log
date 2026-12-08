@@ -647,8 +647,11 @@
   </div>
 
   <div class="section-card">
-    <h2>🕐 Time of Day Heatmap</h2>
-    <p id="heatmapSubtitle" style="font-size:0.8rem;color:var(--text-muted);margin:-12px 0 16px;">Single entries only — click a month bar to filter</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;">
+      <h2 style="margin:0;">🕐 Time of Day Heatmap</h2>
+      <div class="chart-toggle"><button id="heatAll" class="toggle-btn active" onclick="setHeatmapScope('all')">All Time</button><button id="heatYear" class="toggle-btn" onclick="setHeatmapScope('year')">This Year</button></div>
+    </div>
+    <p id="heatmapSubtitle" style="font-size:0.8rem;color:var(--text-muted);margin:0 0 16px;">Single entries only — click a month bar to filter</p>
     <div style="display:grid;grid-template-columns:52px repeat(7,1fr);gap:4px;align-items:center;margin-bottom:4px;">
       <div></div>
       <div style="font-size:0.65rem;font-weight:600;color:var(--text-faint);text-align:center;">Sun</div>
@@ -1054,6 +1057,15 @@ let chartYear = new Date().getFullYear();
 let monthChart = null;
 let chartMode = 'total';
 let selectedMonth = null;
+let heatmapScope = 'all';
+function setHeatmapScope(mode) {
+  heatmapScope = mode;
+  selectedMonth = null;
+  document.getElementById('heatAll').classList.toggle('active', mode === 'all');
+  document.getElementById('heatYear').classList.toggle('active', mode === 'year');
+  renderHeatmap(getData());
+  if (typeof updateChartHighlight === 'function') updateChartHighlight();
+}
 
 async function logPoop() {
   const entry = { ts: Date.now(), createdAt: Date.now() };
@@ -1234,6 +1246,10 @@ function renderHeatmap(data) {
   ];
   const STOPS = ['#1E1E2A','#3B2D6E','#5B3FA8','#7C3AED','#A78BFA','#C4B5FD'];
   let filtered = data.filter(d => !d.bulk);
+  if (heatmapScope === 'year' && !selectedMonth) {
+    const cy = new Date().getFullYear();
+    filtered = filtered.filter(d => new Date(d.ts).getFullYear() === cy);
+  }
   if (selectedMonth) {
     filtered = filtered.filter(d => {
       const date = new Date(d.ts);
@@ -1244,7 +1260,7 @@ function renderHeatmap(data) {
   if (subtitle) {
     subtitle.textContent = selectedMonth
       ? `${MONTH_FULL[selectedMonth.month]} ${selectedMonth.year} — click the bar again to reset`
-      : 'Single entries only — click a month bar to filter';
+      : (heatmapScope === 'year' ? `${new Date().getFullYear()} single entries — click a month bar to filter` : 'All-time single entries — click a month bar to filter');
   }
   const counts = {};
   TIME_SLOTS.forEach((_, ti) => [0,1,2,3,4,5,6].forEach(di => counts[`${ti}-${di}`] = 0));
