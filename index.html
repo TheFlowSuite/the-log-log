@@ -741,7 +741,7 @@
   </div>
 
   <div class="section-card" id="recapArchive" style="display:none;">
-    <h2>🎬 Past Re-Poos</h2>
+    <h2>🎬 Past Years in Re-Poo</h2>
     <div id="recapArchiveList"></div>
   </div>
 
@@ -793,7 +793,7 @@
 <!-- Year End Re-Poo popup -->
 <div id="rcPopup"><div class="rc-pop">
   <div class="e">🎬</div>
-  <h3 id="rcPopTitle">Your Re-Poo is ready!</h3>
+  <h3 id="rcPopTitle">Your Year in Re-Poo is ready!</h3>
   <p>Your year in poop, ranked, judged and laminated. Please enjoy responsibly.</p>
   <button class="rc-btn" onclick="rcPopupGo()">Watch now</button>
   <button class="rc-btn alt" onclick="rcPopupLater()">Maybe later</button>
@@ -2092,15 +2092,15 @@ function renderRecapBanner(data) {
       featured = w.year;
       if (w.state === 'locked') {
         mid.className = 'rc-banner locked';
-        mid.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Brace yourself. It unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
+        mid.innerHTML = `<h3>🎬 Your ${w.year} Year in Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Brace yourself. It unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
         mid.style.display = 'block';
       } else {
         const compact = !rcForced() && now.getMonth() === 0; // January = compact one-liner
         const el = compact ? mid : top;
         el.className = 'rc-banner' + (compact ? ' compact' : '');
         el.innerHTML = compact
-          ? `<h3>🎬 Your ${w.year} Re-Poo is still here</h3><button class="rc-btn" onclick="openRecap()">Watch</button>`
-          : `<h3>🎬 Your ${w.year} Re-Poo is ready!</h3><p>Your year in poop, professionally reviewed. Logs counted through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Re-Poo</button>`;
+          ? `<h3>🎬 Your ${w.year} Year in Re-Poo is still here</h3><button class="rc-btn" onclick="openRecap()">Watch</button>`
+          : `<h3>🎬 Your ${w.year} Year in Re-Poo is ready!</h3><p>Your year in poop, professionally reviewed. Logs counted through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Year in Re-Poo</button>`;
         el.style.display = compact ? 'block' : 'block';
         rcMaybePopup(w.year);
       }
@@ -2116,7 +2116,7 @@ function renderRecapArchive(data, featured) {
   const rows = years.sort((a, b) => b - a).filter(y => y !== featured && now > new Date(y, RC_CUTOFF_MONTH, RC_CUTOFF_DAY, 23, 59, 59, 999).getTime())
     .map(y => ({ y, r: buildRecap(data, y) })).filter(x => x.r.total > 0);
   if (!rows.length) { card.style.display = 'none'; return; }
-  list.innerHTML = rows.map(x => `<div class="rc-arch-row"><div><b>${x.y} Re-Poo</b><span>${x.r.total} ${x.r.total === 1 ? 'poop' : 'poops'} · Dec 15, ${x.y - 1} – Dec ${RC_CUTOFF_DAY}, ${x.y}</span></div><button onclick="openRecap(${x.y})">Watch</button></div>`).join('');
+  list.innerHTML = rows.map(x => `<div class="rc-arch-row"><div><b>${x.y} Year in Re-Poo</b><span>${x.r.total} ${x.r.total === 1 ? 'poop' : 'poops'} · Dec 15, ${x.y - 1} – Dec ${RC_CUTOFF_DAY}, ${x.y}</span></div><button onclick="openRecap(${x.y})">Watch</button></div>`).join('');
   card.style.display = 'block';
 }
 
@@ -2129,7 +2129,7 @@ function rcMaybePopup(year) {
   const key = 'rc_popup_seen_' + year;
   try { if (!rcForced() && localStorage.getItem(key)) return; } catch (e) {}
   rcPopupShown = true; rcPopupYear = year;
-  document.getElementById('rcPopTitle').textContent = `Your ${year} Re-Poo is ready!`;
+  document.getElementById('rcPopTitle').textContent = `Your ${year} Year in Re-Poo is ready!`;
   document.getElementById('rcPopup').classList.add('open');
 }
 function rcPopupClose() {
@@ -2147,7 +2147,7 @@ function openRecap(yearArg) {
   const C = (cls, html) => cards.push(`<div class="rc-card ${cls}">${html}</div>`);
   const you = rcEsc(currentUser || 'friend');
   const since = r.partial ? 'since you joined' : 'this year';
-  C('rc-g1', `<div class="rc-k">The Log Log presents</div><div class="rc-t" style="font-size:2.8rem">Your ${r.year}<br>Re-Poo 💩</div><div class="rc-s">Hey <b>${you}</b>. Congratulations on surviving another year of digestion. Here's the evidence.</div><div class="rc-sm">Tap to continue →</div>`);
+  C('rc-g1', `<div class="rc-k">The Log Log presents</div><div class="rc-t" style="font-size:2.8rem">Your ${r.year}<br>Year in Re-Poo 💩</div><div class="rc-s">Hey <b>${you}</b>. Congratulations on surviving another year of digestion. Here's the evidence.</div><div class="rc-sm">Tap to continue →</div>`);
   const tubs = Math.max(1, Math.round(r.total / 120));
   C('rc-g2', `<div class="rc-k">${r.partial ? 'Since you showed up, you logged' : 'In one trip around the sun, you logged'}</div><div class="rc-big" style="color:#C4B5FD">${r.total}</div><div class="rc-t" style="margin-top:8px">${r.total === 1 ? 'poop' : 'poops'}</div><div class="rc-s">A truly bold commitment. That's one every <b>${r.everyDays} days</b>, or roughly <b>${tubs} bathtub${tubs>1?'s':''}</b> of output. We didn't check the math and neither should you.</div><div class="rc-sm">Includes your bulk entries. We're not judging. (We're judging.)</div>`);
   if (r.total >= 5) {
@@ -2202,7 +2202,7 @@ function rcSaveCard() {
   x.font = '500 40px sans-serif'; x.fillStyle = '#C4B5FD'; x.fillText(rcPersona[2], 540, 850, 960);
   x.fillStyle = '#EEEAF8'; x.font = '700 52px sans-serif';
   x.fillText(`${rcStats.total} poops · ${rcStats.streak}-day streak`, 540, 1020);
-  x.fillStyle = '#A78BFA'; x.font = '600 34px sans-serif'; x.fillText(`THE LOG LOG · ${rcStats.year} RE-POO`, 540, 1240);
+  x.fillStyle = '#A78BFA'; x.font = '600 34px sans-serif'; x.fillText(`THE LOG LOG · ${rcStats.year} YEAR IN RE-POO`, 540, 1240);
   const a = document.createElement('a'); a.download = `my-${rcStats.year}-re-poo.png`; a.href = c.toDataURL('image/png'); a.click();
 }
 
