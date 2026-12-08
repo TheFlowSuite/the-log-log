@@ -794,7 +794,7 @@
 <div id="rcPopup"><div class="rc-pop">
   <div class="e">🎬</div>
   <h3 id="rcPopTitle">Your Re-Poo is ready!</h3>
-  <p>A look back at your year, one card at a time.</p>
+  <p>Your year in poop, ranked, judged and laminated. Please enjoy responsibly.</p>
   <button class="rc-btn" onclick="rcPopupGo()">Watch now</button>
   <button class="rc-btn alt" onclick="rcPopupLater()">Maybe later</button>
 </div></div>
@@ -2069,12 +2069,12 @@ function buildRecap(data, year) {
     r.pctMorning = Math.round(before12/n*100);
     const maxDay = r.bestDayCount;
     let p;
-    if (n >= 15 && sd2 < 150 && best >= 7) p = ['⏰','The Clockwork','Regular as the sunrise. Your schedule is a thing of beauty.'];
-    else if (night/n >= .35) p = ['🦉','The Night Owl','Your best work happens after dark.'];
-    else if (before12/n >= .55) p = ['🐦','The Early Bird','Morning-heavy, reliable, and rarely late to the party.'];
-    else if (weekend/n >= .45) p = ['🏖️','The Weekend Warrior','You save your best for the days off.'];
-    else if (maxDay >= 5) p = ['🎢','The Binge Flusher','Quiet for a while, and then everything at once.'];
-    else p = ['🧘','Steady Eddie','Balanced, calm, and unbothered. A true professional.'];
+    if (n >= 15 && sd2 < 150 && best >= 7) p = ['⏰','The Clockwork','Regular as a Swiss train. Your schedule is more reliable than your friends.'];
+    else if (night/n >= .35) p = ['🦉','The Night Owl','Everyone else is asleep and you are out here doing important work in the dark.'];
+    else if (before12/n >= .55) p = ['🐦','The Early Bird','Handling business before your coffee even cools. Insufferable, honestly.'];
+    else if (weekend/n >= .45) p = ['🏖️','The Weekend Warrior','Nine-to-five? Never heard of it. You save your best work for the days off.'];
+    else if (maxDay >= 5) p = ['🎢','The Binge Flusher','Nothing for days, then absolute chaos. A drama queen with a throne.'];
+    else p = ['🧘','Steady Eddie','No spikes, no drama. Perfectly average and proud of it.'];
     r.persona = p;
   }
   return r;
@@ -2092,7 +2092,7 @@ function renderRecapBanner(data) {
       featured = w.year;
       if (w.state === 'locked') {
         mid.className = 'rc-banner locked';
-        mid.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Your recap unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
+        mid.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Brace yourself. It unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
         mid.style.display = 'block';
       } else {
         const compact = !rcForced() && now.getMonth() === 0; // January = compact one-liner
@@ -2100,7 +2100,7 @@ function renderRecapBanner(data) {
         el.className = 'rc-banner' + (compact ? ' compact' : '');
         el.innerHTML = compact
           ? `<h3>🎬 Your ${w.year} Re-Poo is still here</h3><button class="rc-btn" onclick="openRecap()">Watch</button>`
-          : `<h3>🎬 Your ${w.year} Re-Poo is ready!</h3><p>A look back at your year, based on logs through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Re-Poo</button>`;
+          : `<h3>🎬 Your ${w.year} Re-Poo is ready!</h3><p>Your year in poop, professionally reviewed. Logs counted through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Re-Poo</button>`;
         el.style.display = compact ? 'block' : 'block';
         rcMaybePopup(w.year);
       }
@@ -2147,30 +2147,30 @@ function openRecap(yearArg) {
   const C = (cls, html) => cards.push(`<div class="rc-card ${cls}">${html}</div>`);
   const you = rcEsc(currentUser || 'friend');
   const since = r.partial ? 'since you joined' : 'this year';
-  C('rc-g1', `<div class="rc-k">The Log Log presents</div><div class="rc-t" style="font-size:2.8rem">Your ${r.year}<br>Re-Poo 💩</div><div class="rc-s">Hey <b>${you}</b>. Let's look back at a year of your finest work.</div><div class="rc-sm">Tap to continue →</div>`);
+  C('rc-g1', `<div class="rc-k">The Log Log presents</div><div class="rc-t" style="font-size:2.8rem">Your ${r.year}<br>Re-Poo 💩</div><div class="rc-s">Hey <b>${you}</b>. Congratulations on surviving another year of digestion. Here's the evidence.</div><div class="rc-sm">Tap to continue →</div>`);
   const tubs = Math.max(1, Math.round(r.total / 120));
-  C('rc-g2', `<div class="rc-k">${r.partial ? 'Since you joined, you logged' : 'This year you logged'}</div><div class="rc-big" style="color:#C4B5FD">${r.total}</div><div class="rc-t" style="margin-top:8px">${r.total === 1 ? 'poop' : 'poops'}</div><div class="rc-s">That's about one every <b>${r.everyDays} days</b>. Roughly enough to fill <b>${tubs} bathtub${tubs>1?'s':''}</b>. Don't check that math.</div><div class="rc-sm">Includes your monthly bulk entries.</div>`);
+  C('rc-g2', `<div class="rc-k">${r.partial ? 'Since you showed up, you logged' : 'In one trip around the sun, you logged'}</div><div class="rc-big" style="color:#C4B5FD">${r.total}</div><div class="rc-t" style="margin-top:8px">${r.total === 1 ? 'poop' : 'poops'}</div><div class="rc-s">A truly bold commitment. That's one every <b>${r.everyDays} days</b>, or roughly <b>${tubs} bathtub${tubs>1?'s':''}</b> of output. We didn't check the math and neither should you.</div><div class="rc-sm">Includes your bulk entries. We're not judging. (We're judging.)</div>`);
   if (r.total >= 5) {
     const mx = Math.max(...r.months);
-    C('rc-g3', `<div class="rc-k">Your busiest month</div><div class="rc-t" style="font-size:3rem">${MONTH_FULL[r.bestMonth]}</div><div class="rc-s"><b>${r.bestMonthCount} ${r.bestMonthCount===1?'poop':'poops'}</b> in a single month. Nice work.</div><div class="rc-months">${r.months.map(v=>`<div class="${v===mx?'top':''}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div><div class="rc-mlab">${'DJFMAMJJASOND'.split('').map(l=>`<span>${l}</span>`).join('')}</div>`);
+    C('rc-g3', `<div class="rc-k">Your busiest month</div><div class="rc-t" style="font-size:3rem">${MONTH_FULL[r.bestMonth]}</div><div class="rc-s"><b>${r.bestMonthCount} ${r.bestMonthCount===1?'poop':'poops'}</b> in one month. Your plumbing sends its regards.</div><div class="rc-months">${r.months.map(v=>`<div class="${v===mx?'top':''}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div><div class="rc-mlab">${'DJFMAMJJASOND'.split('').map(l=>`<span>${l}</span>`).join('')}</div>`);
   }
   if (r.hasTime) {
     const ST = ['#1E1E2A','#3B2D6E','#5B3FA8','#7C3AED','#A78BFA','#C4B5FD'];
     const mxg = Math.max(...r.grid.flat(), 1);
     const col = v => v === 0 ? ST[0] : ST[Math.min(Math.ceil(v / mxg * 4) + 1, 5)];
-    C('rc-g4', `<div class="rc-k">Your power hour</div><div class="rc-big mid">${r.slotLabel}</div><div class="rc-s">Your busiest day is <b>${['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][r.topDow]}</b>.</div><div class="rc-hm">${r.grid.flat().map(v=>`<div style="background:${col(v)}"></div>`).join('')}</div><div class="rc-hmd">${DAYS.map(d=>`<span>${d[0]}</span>`).join('')}</div><div class="rc-sm">Single entries only.</div>`);
-    C('rc-g5', `<div class="rc-k" style="color:#1a1033">Longest streak</div><div class="rc-big">${r.streak}</div><div class="rc-t" style="margin-top:6px">${r.streak===1?'day':'days in a row'}</div><div class="rc-s"><b>${r.streakRange}</b>. Consistency like that deserves a trophy. Instead, you get this card.</div>`);
-    C('rc-g6', `<div class="rc-k">Extremes</div><div class="rc-s" style="margin-top:0">Earliest visit</div><div class="rc-t" style="font-size:2.4rem">${rcTime(r.earliest)}</div><div class="rc-sm" style="margin:0 0 20px">${rcDay(r.earliest)}</div><div class="rc-s" style="margin-top:0">Latest visit</div><div class="rc-t" style="font-size:2.4rem">${rcTime(r.latest)}</div><div class="rc-sm" style="margin:0 0 20px">${rcDay(r.latest)}</div><div class="rc-s" style="margin-top:0">Best single day</div><div class="rc-t" style="font-size:2.4rem">${r.bestDayCount} ${r.bestDayCount===1?'poop':'poops'}</div><div class="rc-sm" style="margin:0">${rcDay(r.bestDay)}</div>`);
+    C('rc-g4', `<div class="rc-k">Your power hour</div><div class="rc-big mid">${r.slotLabel}</div><div class="rc-s">Your favorite day to go is <b>${['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][r.topDow]}</b>. Your calendar is blocked and you know it.</div><div class="rc-hm">${r.grid.flat().map(v=>`<div style="background:${col(v)}"></div>`).join('')}</div><div class="rc-hmd">${DAYS.map(d=>`<span>${d[0]}</span>`).join('')}</div><div class="rc-sm">Single entries only. Bulk entries don't get a vote.</div>`);
+    C('rc-g5', `<div class="rc-k" style="color:#1a1033">Longest streak</div><div class="rc-big">${r.streak}</div><div class="rc-t" style="margin-top:6px">${r.streak===1?'day':'days in a row'}</div><div class="rc-s"><b>${r.streakRange}</b>. No days off, no sick days, no mercy. You deserve a trophy. All we had was this card.</div>`);
+    C('rc-g6', `<div class="rc-k">Extremes</div><div class="rc-s" style="margin-top:0">Earliest visit</div><div class="rc-t" style="font-size:2.4rem">${rcTime(r.earliest)}</div><div class="rc-sm" style="margin:0 0 20px">${rcDay(r.earliest)}. Nothing good happens at that hour.</div><div class="rc-s" style="margin-top:0">Latest visit</div><div class="rc-t" style="font-size:2.4rem">${rcTime(r.latest)}</div><div class="rc-sm" style="margin:0 0 20px">${rcDay(r.latest)}. Bedtime was apparently a suggestion.</div><div class="rc-s" style="margin-top:0">Best single day</div><div class="rc-t" style="font-size:2.4rem">${r.bestDayCount} ${r.bestDayCount===1?'poop':'poops'}</div><div class="rc-sm" style="margin:0">${rcDay(r.bestDay)}. Your toilet needed a nap afterward.</div>`);
   }
   if (r.prevTotal > 0) {
     const pct = Math.round((r.total - r.prevTotal) / r.prevTotal * 100);
-    C('rc-g7', `<div class="rc-k" style="color:#052e22">vs. last year (same dates)</div><div class="rc-big">${pct>=0?'+':''}${pct}%</div><div class="rc-s">${r.year-1}: <b>${r.prevTotal}</b>. ${r.year}: <b>${r.total}</b>.</div>`);
+    C('rc-g7', `<div class="rc-k" style="color:#052e22">vs. last year (same dates)</div><div class="rc-big">${pct>=0?'+':''}${pct}%</div><div class="rc-s">${r.year-1}: <b>${r.prevTotal}</b>. ${r.year}: <b>${r.total}</b>. ${pct>=0?'Growth mindset. Honestly inspiring.':'A little slower than last year. We\'re not mad, just disappointed.'}</div>`);
   }
   if (r.persona) {
     rcPersona = r.persona;
     C('rc-g8', `<div style="text-align:center"><div class="rc-k">Your ${r.year} poop personality</div><div style="font-size:5rem;margin-bottom:8px">${r.persona[0]}</div><div class="rc-t" style="font-size:2.3rem">${r.persona[1]}</div><div class="rc-s">${r.persona[2]}</div><div style="margin-top:14px"><span class="rc-pill">☀️ ${r.pctMorning}% before noon</span><span class="rc-pill">🔥 ${r.streak}-day streak</span><span class="rc-pill">📅 ${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][r.topDow]}s</span></div></div>`);
   } else rcPersona = null;
-  C('rc-g9 last', `<div class="rc-t" style="font-size:2.2rem">That's a wrap. 🎬</div><div class="rc-s">Here's to another year of regularity.</div><div style="margin-top:26px;display:flex;flex-direction:column;gap:10px;width:100%">${rcPersona ? `<button class="rc-btn" onclick="rcSaveCard()">⬇️ Save my personality card</button>` : ''}<button class="rc-btn alt" onclick="rcIdx=0;rcShow()">↺ Watch again</button></div>${rcPersona ? `<div class="rc-sm">The image shows only your title and headline stats.</div>` : ''}`);
+  C('rc-g9 last', `<div class="rc-t" style="font-size:2.2rem">That's a wrap. 🎬</div><div class="rc-s">Here's to another year of questionable regularity. Go wash your hands.</div><div style="margin-top:26px;display:flex;flex-direction:column;gap:10px;width:100%">${rcPersona ? `<button class="rc-btn" onclick="rcSaveCard()">⬇️ Save my personality card</button>` : ''}<button class="rc-btn alt" onclick="rcIdx=0;rcShow()">↺ Watch again</button></div>${rcPersona ? `<div class="rc-sm">Show your friends. The image only has your title and stats. Your secrets are safe.</div>` : ''}`);
   document.getElementById('rcCards').innerHTML = cards.join('');
   rcCount = cards.length;
   document.getElementById('rcBars').innerHTML = cards.map(() => '<i><b></b></i>').join('');
