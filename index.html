@@ -505,10 +505,27 @@
   .streak-best-value { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; color: #A78BFA; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
     header h1 { font-size: 1.7rem; }
-  }
 /* ===== Year End Re-Poo ===== */
-.rc-banner{background:linear-gradient(135deg,#4C1D95,#7C3AED);border-radius:16px;padding:16px;margin-bottom:16px;text-align:center;color:#fff}
+.rc-banner.compact{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px 16px;border-radius:16px}
+.rc-banner.compact h3{font-size:.85rem;margin:0}
+.rc-banner.compact p{display:none}
+.rc-banner.compact .rc-btn{padding:8px 14px;white-space:nowrap}
+.rc-arch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-top:8px}
+.rc-arch-row:first-child{margin-top:0}
+.rc-arch-row b{font-family:'Syne',sans-serif;font-size:.95rem;color:#EEEAF8}
+.rc-arch-row span{display:block;font-size:.75rem;color:#A78BFA;margin-top:2px}
+.rc-arch-row button{background:#7C3AED;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 .8rem 'DM Sans',sans-serif;cursor:pointer}
+#rcPopup{display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}
+#rcPopup.open{display:flex}
+.rc-pop{width:100%;max-width:340px;border-radius:24px;padding:30px 24px 24px;text-align:center;color:#fff;background:linear-gradient(160deg,#4C1D95,#7C3AED 70%,#A78BFA);animation:rcin .4s ease}
+.rc-pop .e{font-size:3.4rem;margin-bottom:6px}
+.rc-pop h3{font-family:'Syne',sans-serif;font-size:1.5rem;line-height:1.15;margin-bottom:8px}
+.rc-pop p{font-size:.9rem;color:#EDE9FE;margin-bottom:20px}
+.rc-pop .rc-btn{display:block;width:100%;margin-bottom:8px}
+
+.rc-banner{background:linear-gradient(135deg,#4C1D95,#7C3AED);border-radius:20px;padding:20px 18px;margin-bottom:16px;text-align:center;color:#fff}
 .rc-banner.locked{background:var(--surface);border:1px solid var(--border)}
+.rc-banner h3{line-height:1.2}
 .rc-banner h3{font-family:'Syne',sans-serif;font-size:1.05rem;margin-bottom:4px;color:#fff}
 .rc-banner p{font-size:.8rem;color:#DDD6FE;margin-bottom:12px}
 .rc-banner.locked p{color:#A78BFA;margin-bottom:0}
@@ -642,6 +659,8 @@
     </div>
   </div>
 
+  <div id="recapTop" style="display:none;"></div>
+
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-label">Today</div>
@@ -721,6 +740,11 @@
     </div>
   </div>
 
+  <div class="section-card" id="recapArchive" style="display:none;">
+    <h2>🎬 Past Re-Poos</h2>
+    <div id="recapArchiveList"></div>
+  </div>
+
   <div class="section-card">
     <h2>🏆 Personal Bests</h2>
     <div id="personalBests" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
@@ -766,6 +790,14 @@
   </div>
 </main>
 
+<!-- Year End Re-Poo popup -->
+<div id="rcPopup"><div class="rc-pop">
+  <div class="e">🎬</div>
+  <h3 id="rcPopTitle">Your Re-Poo is ready!</h3>
+  <p>A look back at your year, one card at a time.</p>
+  <button class="rc-btn" onclick="rcPopupGo()">Watch now</button>
+  <button class="rc-btn alt" onclick="rcPopupLater()">Maybe later</button>
+</div></div>
 <!-- Year End Re-Poo overlay -->
 <div id="rcOverlay"><div class="rc-story" id="rcStory">
   <div class="rc-bars" id="rcBars"></div>
@@ -1966,32 +1998,32 @@ function rcWindow() {
   const unlock = new Date(y, RC_CUTOFF_MONTH, RC_CUTOFF_DAY + 1);
   if (now >= unlock) return { year: y, state: 'open' };                       // Dec 15 – Dec 31
   if (now.getMonth() === 0 && now.getDate() <= 31) return { year: y - 1, state: 'open' }; // January
-  if (now.getMonth() === 11) return { year: y, state: 'locked' };             // Dec 1 – 14
+  if (now >= new Date(y, RC_CUTOFF_MONTH, RC_CUTOFF_DAY - 6)) return { year: y, state: 'locked' }; // teaser starts 7 days before unlock (Dec 8)
   return { year: y, state: 'none' };
 }
 
 function buildRecap(data, year) {
-  const start = new Date(year, 0, 1).getTime();
+  const start = new Date(year - 1, 11, 15).getTime(); // season runs Dec 15 -> following Dec 14
   const end = new Date(year, RC_CUTOFF_MONTH, RC_CUTOFF_DAY, 23, 59, 59, 999).getTime();
   const yd = data.filter(d => d.ts >= start && d.ts <= end);
   const singles = yd.filter(d => !d.bulk);
-  const prevStart = new Date(year - 1, 0, 1).getTime();
+  const prevStart = new Date(year - 2, 11, 15).getTime();
   const prevEnd = new Date(year - 1, RC_CUTOFF_MONTH, RC_CUTOFF_DAY, 23, 59, 59, 999).getTime();
   const prevTotal = data.filter(d => d.ts >= prevStart && d.ts <= prevEnd).length;
   const r = { year, total: yd.length, singles: singles.length, prevTotal };
   if (!yd.length) return r;
 
   const first = new Date(Math.min(...yd.map(d => d.ts)));
-  r.partial = first.getTime() > new Date(year, 1, 1).getTime();
+  r.partial = first.getTime() > start + 31 * 86400000;
   const spanDays = Math.max(1, Math.round((end - Math.max(start, new Date(first.getFullYear(), first.getMonth(), first.getDate()).getTime())) / 86400000));
   r.perDay = yd.length / spanDays;
   r.everyDays = (spanDays / yd.length).toFixed(1);
 
   // months (bulk included)
-  r.months = Array(12).fill(0);
-  yd.forEach(d => r.months[new Date(d.ts).getMonth()]++);
+  r.months = Array(13).fill(0); // index 0 = Dec (start), 12 = Dec (end)
+  yd.forEach(d => { const t = new Date(d.ts); r.months[(t.getFullYear() - (year - 1)) * 12 + t.getMonth() - 11]++; });
   const maxM = Math.max(...r.months);
-  r.bestMonth = r.months.indexOf(maxM); r.bestMonthCount = maxM;
+  r.bestMonth = (r.months.indexOf(maxM) + 11) % 12; r.bestMonthCount = maxM;
 
   if (singles.length >= 10) {
     r.hasTime = true;
@@ -2049,24 +2081,68 @@ function buildRecap(data, year) {
 }
 
 function renderRecapBanner(data) {
-  const el = document.getElementById('recapBanner'); if (!el) return;
-  const w = rcWindow();
-  if (w.state === 'none') { el.style.display = 'none'; return; }
-  const r = buildRecap(data, w.year);
-  if (!r.total) { el.style.display = 'none'; return; }
-  el.style.display = 'block';
-  if (w.state === 'locked') {
-    el.className = 'rc-banner locked';
-    el.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Your recap unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
-  } else {
-    el.className = 'rc-banner';
-    el.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is ready!</h3><p>A look back at your year, based on logs through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Re-Poo</button>`;
+  const top = document.getElementById('recapTop'), mid = document.getElementById('recapBanner');
+  if (!top || !mid) return;
+  top.style.display = 'none'; mid.style.display = 'none';
+  const w = rcWindow(), now = new Date();
+  let featured = null;
+  if (w.state !== 'none') {
+    const r = buildRecap(data, w.year);
+    if (r.total) {
+      featured = w.year;
+      if (w.state === 'locked') {
+        mid.className = 'rc-banner locked';
+        mid.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Your recap unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
+        mid.style.display = 'block';
+      } else {
+        const compact = !rcForced() && now.getMonth() === 0; // January = compact one-liner
+        const el = compact ? mid : top;
+        el.className = 'rc-banner' + (compact ? ' compact' : '');
+        el.innerHTML = compact
+          ? `<h3>🎬 Your ${w.year} Re-Poo is still here</h3><button class="rc-btn" onclick="openRecap()">Watch</button>`
+          : `<h3>🎬 Your ${w.year} Re-Poo is ready!</h3><p>A look back at your year, based on logs through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Re-Poo</button>`;
+        el.style.display = compact ? 'block' : 'block';
+        rcMaybePopup(w.year);
+      }
+    }
   }
+  renderRecapArchive(data, featured);
 }
 
-function openRecap() {
-  const w = rcWindow(); if (w.state !== 'open') return;
-  const r = buildRecap(getData(), w.year); rcStats = r; if (!r.total) return;
+function renderRecapArchive(data, featured) {
+  const card = document.getElementById('recapArchive'), list = document.getElementById('recapArchiveList');
+  if (!card || !list) return;
+  const now = Date.now(), years = [...new Set(data.map(d => { const t = new Date(d.ts); return t.getMonth() === 11 && t.getDate() >= 15 ? t.getFullYear() + 1 : t.getFullYear(); }))];
+  const rows = years.sort((a, b) => b - a).filter(y => y !== featured && now > new Date(y, RC_CUTOFF_MONTH, RC_CUTOFF_DAY, 23, 59, 59, 999).getTime())
+    .map(y => ({ y, r: buildRecap(data, y) })).filter(x => x.r.total > 0);
+  if (!rows.length) { card.style.display = 'none'; return; }
+  list.innerHTML = rows.map(x => `<div class="rc-arch-row"><div><b>${x.y} Re-Poo</b><span>${x.r.total} ${x.r.total === 1 ? 'poop' : 'poops'} · Dec 15, ${x.y - 1} – Dec ${RC_CUTOFF_DAY}, ${x.y}</span></div><button onclick="openRecap(${x.y})">Watch</button></div>`).join('');
+  card.style.display = 'block';
+}
+
+let rcPopupShown = false, rcPopupYear = null;
+function rcMaybePopup(year) {
+  if (rcPopupShown) return;
+  const now = new Date();
+  const inWindow = rcForced() || now.getMonth() === 11 || now.getMonth() === 0;
+  if (!inWindow) return;
+  const key = 'rc_popup_seen_' + year;
+  try { if (!rcForced() && localStorage.getItem(key)) return; } catch (e) {}
+  rcPopupShown = true; rcPopupYear = year;
+  document.getElementById('rcPopTitle').textContent = `Your ${year} Re-Poo is ready!`;
+  document.getElementById('rcPopup').classList.add('open');
+}
+function rcPopupClose() {
+  document.getElementById('rcPopup').classList.remove('open');
+  try { localStorage.setItem('rc_popup_seen_' + rcPopupYear, '1'); } catch (e) {}
+}
+function rcPopupGo() { rcPopupClose(); openRecap(); }
+function rcPopupLater() { rcPopupClose(); }
+
+function openRecap(yearArg) {
+  const w = rcWindow();
+  if (!yearArg && w.state !== 'open') return;
+  const r = buildRecap(getData(), yearArg || w.year); rcStats = r; if (!r.total) return;
   const cards = [];
   const C = (cls, html) => cards.push(`<div class="rc-card ${cls}">${html}</div>`);
   const you = rcEsc(currentUser || 'friend');
@@ -2076,7 +2152,7 @@ function openRecap() {
   C('rc-g2', `<div class="rc-k">${r.partial ? 'Since you joined, you logged' : 'This year you logged'}</div><div class="rc-big" style="color:#C4B5FD">${r.total}</div><div class="rc-t" style="margin-top:8px">${r.total === 1 ? 'poop' : 'poops'}</div><div class="rc-s">That's about one every <b>${r.everyDays} days</b>. Roughly enough to fill <b>${tubs} bathtub${tubs>1?'s':''}</b>. Don't check that math.</div><div class="rc-sm">Includes your monthly bulk entries.</div>`);
   if (r.total >= 5) {
     const mx = Math.max(...r.months);
-    C('rc-g3', `<div class="rc-k">Your busiest month</div><div class="rc-t" style="font-size:3rem">${MONTH_FULL[r.bestMonth]}</div><div class="rc-s"><b>${r.bestMonthCount} ${r.bestMonthCount===1?'poop':'poops'}</b> in a single month. Nice work.</div><div class="rc-months">${r.months.map(v=>`<div class="${v===mx?'top':''}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div><div class="rc-mlab">${'JFMAMJJASOND'.split('').map(l=>`<span>${l}</span>`).join('')}</div>`);
+    C('rc-g3', `<div class="rc-k">Your busiest month</div><div class="rc-t" style="font-size:3rem">${MONTH_FULL[r.bestMonth]}</div><div class="rc-s"><b>${r.bestMonthCount} ${r.bestMonthCount===1?'poop':'poops'}</b> in a single month. Nice work.</div><div class="rc-months">${r.months.map(v=>`<div class="${v===mx?'top':''}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div><div class="rc-mlab">${'DJFMAMJJASOND'.split('').map(l=>`<span>${l}</span>`).join('')}</div>`);
   }
   if (r.hasTime) {
     const ST = ['#1E1E2A','#3B2D6E','#5B3FA8','#7C3AED','#A78BFA','#C4B5FD'];
