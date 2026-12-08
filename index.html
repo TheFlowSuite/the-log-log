@@ -506,6 +506,55 @@
     .stats-grid { grid-template-columns: 1fr 1fr; }
     header h1 { font-size: 1.7rem; }
   }
+/* ===== Year End Re-Poo ===== */
+.rc-banner{background:linear-gradient(135deg,#4C1D95,#7C3AED);border-radius:16px;padding:16px;margin-bottom:16px;text-align:center;color:#fff}
+.rc-banner.locked{background:var(--surface);border:1px solid var(--border)}
+.rc-banner h3{font-family:'Syne',sans-serif;font-size:1.05rem;margin-bottom:4px;color:#fff}
+.rc-banner p{font-size:.8rem;color:#DDD6FE;margin-bottom:12px}
+.rc-banner.locked p{color:#A78BFA;margin-bottom:0}
+.rc-btn{background:#fff;color:#4C1D95;border:0;border-radius:10px;padding:10px 18px;font:700 .85rem 'DM Sans',sans-serif;cursor:pointer}
+.rc-btn.alt{background:rgba(255,255,255,.18);color:#fff}
+#rcOverlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:12px}
+#rcOverlay.open{display:flex}
+.rc-story{position:relative;width:100%;max-width:380px;height:640px;max-height:92vh;border-radius:24px;overflow:hidden;background:#16161F;color:#EEEAF8;user-select:none;-webkit-user-select:none}
+.rc-bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:5}
+.rc-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.rc-bars i b{display:block;height:100%;width:0;background:#fff}
+.rc-bars i.done b{width:100%}
+.rc-bars i.cur b{width:100%;animation:rcfill 6s linear}
+@keyframes rcfill{from{width:0}to{width:100%}}
+.rc-close{position:absolute;top:24px;right:14px;z-index:7;background:rgba(0,0,0,.35);color:#fff;border:0;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem}
+.rc-tap{position:absolute;top:0;bottom:0;z-index:4}
+.rc-tap.l{left:0;width:35%}.rc-tap.r{right:0;width:65%}
+.rc-card{position:absolute;inset:0;padding:70px 28px 40px;display:none;flex-direction:column;justify-content:center;animation:rcin .4s ease}
+.rc-card.show{display:flex}
+.rc-card.last{z-index:6;pointer-events:none;align-items:center;text-align:center}
+.rc-card.last button{pointer-events:auto}
+@keyframes rcin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rc-k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85;margin-bottom:10px}
+.rc-big{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:7.5rem;line-height:.9}
+.rc-big.mid{font-size:4.6rem}
+.rc-t{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;line-height:1.05;margin-bottom:10px}
+.rc-s{font-size:1rem;line-height:1.45;opacity:.92;margin-top:12px}
+.rc-sm{font-size:.78rem;opacity:.75;margin-top:14px}
+.rc-g1{background:linear-gradient(160deg,#4C1D95,#7C3AED 70%,#A78BFA)}
+.rc-g2{background:linear-gradient(160deg,#0D0D14,#3B2D6E)}
+.rc-g3{background:linear-gradient(160deg,#064E3B,#10B981)}
+.rc-g4{background:linear-gradient(160deg,#1E1B4B,#5B3FA8)}
+.rc-g5{background:linear-gradient(160deg,#7C3AED,#C4B5FD);color:#1a1033}
+.rc-g6{background:linear-gradient(160deg,#111827,#4C1D95)}
+.rc-g7{background:linear-gradient(160deg,#065F46,#34D399);color:#052e22}
+.rc-g8{background:linear-gradient(160deg,#5B21B6,#0D0D14)}
+.rc-g9{background:linear-gradient(160deg,#0D0D14,#4C1D95)}
+.rc-months{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:18px}
+.rc-months div{flex:1;background:rgba(255,255,255,.28);border-radius:4px 4px 0 0}
+.rc-months div.top{background:#fff}
+.rc-mlab{display:flex;gap:5px;margin-top:5px;font-size:.6rem;opacity:.8}
+.rc-mlab span{flex:1;text-align:center}
+.rc-hm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:16px}
+.rc-hm div{height:15px;border-radius:4px}
+.rc-hmd{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px;font-size:.62rem;text-align:center;opacity:.8}
+.rc-pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;margin:4px 3px 0}
 </style>
 </head>
 <body>
@@ -628,6 +677,8 @@
     </div>
   </div>
 
+  <div id="recapBanner" style="display:none;"></div>
+
   <div class="section-card">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
       <h2 style="margin-bottom:0;">📅 Monthly Breakdown</h2>
@@ -714,6 +765,15 @@
     <button onclick="openDeleteAccount()" style="background:none;border:none;font-family:'DM Sans',sans-serif;font-size:0.78rem;color:var(--text-faint);cursor:pointer;text-decoration:underline;transition:color 0.15s;" onmouseover="this.style.color='#F87171'" onmouseout="this.style.color='var(--text-faint)'">Delete my account</button>
   </div>
 </main>
+
+<!-- Year End Re-Poo overlay -->
+<div id="rcOverlay"><div class="rc-story" id="rcStory">
+  <div class="rc-bars" id="rcBars"></div>
+  <button class="rc-close" onclick="closeRecap()">✕</button>
+  <div class="rc-tap l" onclick="rcGo(-1)"></div>
+  <div class="rc-tap r" onclick="rcGo(1)"></div>
+  <div id="rcCards"></div>
+</div></div>
 
 <!-- Delete Account Modal -->
 <div class="modal-backdrop" id="deleteAccountBackdrop" onclick="handleDeleteBackdropClick(event)">
@@ -1743,6 +1803,7 @@ function render() {
   renderHeatmap(data);
   renderMonthChart();
   renderPersonalBests(data);
+  renderRecapBanner(data);
   renderTable(data);
   updateUndoBtn(data);
 }
@@ -1888,6 +1949,187 @@ async function deleteAccount() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeModal(); closeDeleteAccount(); }
 });
+// ===== Year End Re-Poo =====
+const RC_CUTOFF_MONTH = 11, RC_CUTOFF_DAY = 14; // Dec 14 (inclusive); unlocks Dec 15
+let rcIdx = 0, rcTimer = null, rcCount = 0, rcPersona = null, rcStats = null;
+const rcEsc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rcOrd = n => n + (['th','st','nd','rd'][(n % 100 >> 3) ^ 1 && n % 10 < 4 ? n % 10 : 0] || 'th');
+const rcDay = d => `${MONTH_FULL[d.getMonth()]} ${rcOrd(d.getDate())}`;
+const rcTime = d => d.toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+
+function rcForced() { return new URLSearchParams(location.search).get('recap') === '1'; }
+
+function rcWindow() {
+  // returns { year, state: 'locked'|'open'|'none' }
+  const now = new Date(), y = now.getFullYear();
+  if (rcForced()) return { year: y, state: 'open' };
+  const unlock = new Date(y, RC_CUTOFF_MONTH, RC_CUTOFF_DAY + 1);
+  if (now >= unlock) return { year: y, state: 'open' };                       // Dec 15 – Dec 31
+  if (now.getMonth() === 0 && now.getDate() <= 31) return { year: y - 1, state: 'open' }; // January
+  if (now.getMonth() === 11) return { year: y, state: 'locked' };             // Dec 1 – 14
+  return { year: y, state: 'none' };
+}
+
+function buildRecap(data, year) {
+  const start = new Date(year, 0, 1).getTime();
+  const end = new Date(year, RC_CUTOFF_MONTH, RC_CUTOFF_DAY, 23, 59, 59, 999).getTime();
+  const yd = data.filter(d => d.ts >= start && d.ts <= end);
+  const singles = yd.filter(d => !d.bulk);
+  const prevStart = new Date(year - 1, 0, 1).getTime();
+  const prevEnd = new Date(year - 1, RC_CUTOFF_MONTH, RC_CUTOFF_DAY, 23, 59, 59, 999).getTime();
+  const prevTotal = data.filter(d => d.ts >= prevStart && d.ts <= prevEnd).length;
+  const r = { year, total: yd.length, singles: singles.length, prevTotal };
+  if (!yd.length) return r;
+
+  const first = new Date(Math.min(...yd.map(d => d.ts)));
+  r.partial = first.getTime() > new Date(year, 1, 1).getTime();
+  const spanDays = Math.max(1, Math.round((end - Math.max(start, new Date(first.getFullYear(), first.getMonth(), first.getDate()).getTime())) / 86400000));
+  r.perDay = yd.length / spanDays;
+  r.everyDays = (spanDays / yd.length).toFixed(1);
+
+  // months (bulk included)
+  r.months = Array(12).fill(0);
+  yd.forEach(d => r.months[new Date(d.ts).getMonth()]++);
+  const maxM = Math.max(...r.months);
+  r.bestMonth = r.months.indexOf(maxM); r.bestMonthCount = maxM;
+
+  if (singles.length >= 10) {
+    r.hasTime = true;
+    const SLOTS = ['12–4am','4–8am','8–12pm','12–4pm','4–8pm','8–12am'];
+    const grid = Array.from({length:6}, () => Array(7).fill(0));
+    const dow = Array(7).fill(0), dayCounts = {}, mins = [];
+    let before12 = 0, night = 0, weekend = 0;
+    singles.forEach(d => {
+      const dt = new Date(d.ts), h = dt.getHours(), w = dt.getDay();
+      grid[Math.floor(h / 4)][w]++; dow[w]++;
+      if (h < 12) before12++;
+      if (h >= 20 || h < 4) night++;
+      if (w === 0 || w === 6) weekend++;
+      const k = `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+      dayCounts[k] = (dayCounts[k] || 0) + 1;
+      mins.push(h * 60 + dt.getMinutes());
+    });
+    r.grid = grid;
+    const slotTotals = grid.map(row => row.reduce((a,b)=>a+b,0));
+    r.slotLabel = SLOTS[slotTotals.indexOf(Math.max(...slotTotals))];
+    r.topDow = dow.indexOf(Math.max(...dow));
+    // extremes
+    const byMins = [...singles].sort((a,b) => { const A=new Date(a.ts),B=new Date(b.ts); return (A.getHours()*60+A.getMinutes())-(B.getHours()*60+B.getMinutes()); });
+    r.earliest = new Date(byMins[0].ts); r.latest = new Date(byMins[byMins.length-1].ts);
+    const bd = Object.keys(dayCounts).sort((a,b)=>dayCounts[b]-dayCounts[a])[0];
+    const [by,bm,bdd] = bd.split('-').map(Number);
+    r.bestDay = new Date(by, bm, bdd); r.bestDayCount = dayCounts[bd];
+    // streak
+    const pad = n => String(n).padStart(2,'0');
+    const days = [...new Set(singles.map(d => { const t = new Date(d.ts); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`; }))].sort();
+    let best = 0, cur = 0, bestEnd = 0;
+    days.forEach((k, i) => {
+      if (i > 0) { const [a,b,c] = days[i-1].split('-').map(Number), [x,y,z] = k.split('-').map(Number);
+        cur = Math.round((new Date(x,y-1,z) - new Date(a,b-1,c)) / 86400000) === 1 ? cur + 1 : 1; } else cur = 1;
+      if (cur > best) { best = cur; bestEnd = i; }
+    });
+    const [ey,em,ed] = days[bestEnd].split('-').map(Number);
+    const sd = new Date(ey, em-1, ed - best + 1);
+    r.streak = best; r.streakRange = best > 1 ? `${sd.getMonth()+1}/${sd.getDate()} – ${em}/${ed}` : `${em}/${ed}`;
+    // persona
+    const n = singles.length, avg = mins.reduce((a,b)=>a+b,0)/n;
+    const sd2 = Math.sqrt(mins.reduce((a,m)=>a+(m-avg)**2,0)/n);
+    r.pctMorning = Math.round(before12/n*100);
+    const maxDay = r.bestDayCount;
+    let p;
+    if (n >= 15 && sd2 < 150 && best >= 7) p = ['⏰','The Clockwork','Regular as the sunrise. Your schedule is a thing of beauty.'];
+    else if (night/n >= .35) p = ['🦉','The Night Owl','Your best work happens after dark.'];
+    else if (before12/n >= .55) p = ['🐦','The Early Bird','Morning-heavy, reliable, and rarely late to the party.'];
+    else if (weekend/n >= .45) p = ['🏖️','The Weekend Warrior','You save your best for the days off.'];
+    else if (maxDay >= 5) p = ['🎢','The Binge Flusher','Quiet for a while, and then everything at once.'];
+    else p = ['🧘','Steady Eddie','Balanced, calm, and unbothered. A true professional.'];
+    r.persona = p;
+  }
+  return r;
+}
+
+function renderRecapBanner(data) {
+  const el = document.getElementById('recapBanner'); if (!el) return;
+  const w = rcWindow();
+  if (w.state === 'none') { el.style.display = 'none'; return; }
+  const r = buildRecap(data, w.year);
+  if (!r.total) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  if (w.state === 'locked') {
+    el.className = 'rc-banner locked';
+    el.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is coming</h3><p>We're counting everything through Dec ${RC_CUTOFF_DAY}. Your recap unlocks Dec ${RC_CUTOFF_DAY + 1}.</p>`;
+  } else {
+    el.className = 'rc-banner';
+    el.innerHTML = `<h3>🎬 Your ${w.year} Re-Poo is ready!</h3><p>A look back at your year, based on logs through Dec ${RC_CUTOFF_DAY}.</p><button class="rc-btn" onclick="openRecap()">Watch my Re-Poo</button>`;
+  }
+}
+
+function openRecap() {
+  const w = rcWindow(); if (w.state !== 'open') return;
+  const r = buildRecap(getData(), w.year); rcStats = r; if (!r.total) return;
+  const cards = [];
+  const C = (cls, html) => cards.push(`<div class="rc-card ${cls}">${html}</div>`);
+  const you = rcEsc(currentUser || 'friend');
+  const since = r.partial ? 'since you joined' : 'this year';
+  C('rc-g1', `<div class="rc-k">The Log Log presents</div><div class="rc-t" style="font-size:2.8rem">Your ${r.year}<br>Re-Poo 💩</div><div class="rc-s">Hey <b>${you}</b>. Let's look back at a year of your finest work.</div><div class="rc-sm">Tap to continue →</div>`);
+  const tubs = Math.max(1, Math.round(r.total / 120));
+  C('rc-g2', `<div class="rc-k">${r.partial ? 'Since you joined, you logged' : 'This year you logged'}</div><div class="rc-big" style="color:#C4B5FD">${r.total}</div><div class="rc-t" style="margin-top:8px">${r.total === 1 ? 'poop' : 'poops'}</div><div class="rc-s">That's about one every <b>${r.everyDays} days</b>. Roughly enough to fill <b>${tubs} bathtub${tubs>1?'s':''}</b>. Don't check that math.</div><div class="rc-sm">Includes your monthly bulk entries.</div>`);
+  if (r.total >= 5) {
+    const mx = Math.max(...r.months);
+    C('rc-g3', `<div class="rc-k">Your busiest month</div><div class="rc-t" style="font-size:3rem">${MONTH_FULL[r.bestMonth]}</div><div class="rc-s"><b>${r.bestMonthCount} ${r.bestMonthCount===1?'poop':'poops'}</b> in a single month. Nice work.</div><div class="rc-months">${r.months.map(v=>`<div class="${v===mx?'top':''}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div><div class="rc-mlab">${'JFMAMJJASOND'.split('').map(l=>`<span>${l}</span>`).join('')}</div>`);
+  }
+  if (r.hasTime) {
+    const ST = ['#1E1E2A','#3B2D6E','#5B3FA8','#7C3AED','#A78BFA','#C4B5FD'];
+    const mxg = Math.max(...r.grid.flat(), 1);
+    const col = v => v === 0 ? ST[0] : ST[Math.min(Math.ceil(v / mxg * 4) + 1, 5)];
+    C('rc-g4', `<div class="rc-k">Your power hour</div><div class="rc-big mid">${r.slotLabel}</div><div class="rc-s">Your busiest day is <b>${['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][r.topDow]}</b>.</div><div class="rc-hm">${r.grid.flat().map(v=>`<div style="background:${col(v)}"></div>`).join('')}</div><div class="rc-hmd">${DAYS.map(d=>`<span>${d[0]}</span>`).join('')}</div><div class="rc-sm">Single entries only.</div>`);
+    C('rc-g5', `<div class="rc-k" style="color:#1a1033">Longest streak</div><div class="rc-big">${r.streak}</div><div class="rc-t" style="margin-top:6px">${r.streak===1?'day':'days in a row'}</div><div class="rc-s"><b>${r.streakRange}</b>. Consistency like that deserves a trophy. Instead, you get this card.</div>`);
+    C('rc-g6', `<div class="rc-k">Extremes</div><div class="rc-s" style="margin-top:0">Earliest visit</div><div class="rc-t" style="font-size:2.4rem">${rcTime(r.earliest)}</div><div class="rc-sm" style="margin:0 0 20px">${rcDay(r.earliest)}</div><div class="rc-s" style="margin-top:0">Latest visit</div><div class="rc-t" style="font-size:2.4rem">${rcTime(r.latest)}</div><div class="rc-sm" style="margin:0 0 20px">${rcDay(r.latest)}</div><div class="rc-s" style="margin-top:0">Best single day</div><div class="rc-t" style="font-size:2.4rem">${r.bestDayCount} ${r.bestDayCount===1?'poop':'poops'}</div><div class="rc-sm" style="margin:0">${rcDay(r.bestDay)}</div>`);
+  }
+  if (r.prevTotal > 0) {
+    const pct = Math.round((r.total - r.prevTotal) / r.prevTotal * 100);
+    C('rc-g7', `<div class="rc-k" style="color:#052e22">vs. last year (same dates)</div><div class="rc-big">${pct>=0?'+':''}${pct}%</div><div class="rc-s">${r.year-1}: <b>${r.prevTotal}</b>. ${r.year}: <b>${r.total}</b>.</div>`);
+  }
+  if (r.persona) {
+    rcPersona = r.persona;
+    C('rc-g8', `<div style="text-align:center"><div class="rc-k">Your ${r.year} poop personality</div><div style="font-size:5rem;margin-bottom:8px">${r.persona[0]}</div><div class="rc-t" style="font-size:2.3rem">${r.persona[1]}</div><div class="rc-s">${r.persona[2]}</div><div style="margin-top:14px"><span class="rc-pill">☀️ ${r.pctMorning}% before noon</span><span class="rc-pill">🔥 ${r.streak}-day streak</span><span class="rc-pill">📅 ${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][r.topDow]}s</span></div></div>`);
+  } else rcPersona = null;
+  C('rc-g9 last', `<div class="rc-t" style="font-size:2.2rem">That's a wrap. 🎬</div><div class="rc-s">Here's to another year of regularity.</div><div style="margin-top:26px;display:flex;flex-direction:column;gap:10px;width:100%">${rcPersona ? `<button class="rc-btn" onclick="rcSaveCard()">⬇️ Save my personality card</button>` : ''}<button class="rc-btn alt" onclick="rcIdx=0;rcShow()">↺ Watch again</button></div>${rcPersona ? `<div class="rc-sm">The image shows only your title and headline stats.</div>` : ''}`);
+  document.getElementById('rcCards').innerHTML = cards.join('');
+  rcCount = cards.length;
+  document.getElementById('rcBars').innerHTML = cards.map(() => '<i><b></b></i>').join('');
+  rcIdx = 0; document.getElementById('rcOverlay').classList.add('open'); rcShow();
+}
+
+function rcShow() {
+  const cs = document.querySelectorAll('#rcCards .rc-card');
+  cs.forEach((c, i) => c.classList.toggle('show', i === rcIdx));
+  [...document.getElementById('rcBars').children].forEach((b, i) => { b.className = i < rcIdx ? 'done' : i === rcIdx ? 'cur' : ''; });
+  clearTimeout(rcTimer);
+  if (rcIdx < rcCount - 1) rcTimer = setTimeout(() => rcGo(1), 6000);
+}
+function rcGo(d) { rcIdx = Math.max(0, Math.min(rcCount - 1, rcIdx + d)); rcShow(); }
+function closeRecap() { clearTimeout(rcTimer); document.getElementById('rcOverlay').classList.remove('open'); }
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('rcOverlay').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') rcGo(1); if (e.key === 'ArrowLeft') rcGo(-1); if (e.key === 'Escape') closeRecap();
+});
+
+function rcSaveCard() {
+  if (!rcPersona || !rcStats) return;
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 1080, 1350); gr.addColorStop(0, '#5B21B6'); gr.addColorStop(1, '#0D0D14');
+  x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350); x.textAlign = 'center';
+  x.fillStyle = '#EEEAF8'; x.font = '700 34px sans-serif'; x.fillText(`MY ${rcStats.year} POOP PERSONALITY`, 540, 200);
+  x.font = '260px sans-serif'; x.fillText(rcPersona[0], 540, 560);
+  x.font = '800 110px sans-serif'; x.fillText(rcPersona[1], 540, 760);
+  x.font = '500 40px sans-serif'; x.fillStyle = '#C4B5FD'; x.fillText(rcPersona[2], 540, 850, 960);
+  x.fillStyle = '#EEEAF8'; x.font = '700 52px sans-serif';
+  x.fillText(`${rcStats.total} poops · ${rcStats.streak}-day streak`, 540, 1020);
+  x.fillStyle = '#A78BFA'; x.font = '600 34px sans-serif'; x.fillText(`THE LOG LOG · ${rcStats.year} RE-POO`, 540, 1240);
+  const a = document.createElement('a'); a.download = `my-${rcStats.year}-re-poo.png`; a.href = c.toDataURL('image/png'); a.click();
+}
+
 </script>
 </body>
 </html>
