@@ -538,7 +538,7 @@
 .rc-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
 .rc-bars i b{display:block;height:100%;width:0;background:#fff}
 .rc-bars i.done b{width:100%}
-.rc-bars i.cur b{width:100%;animation:rcfill 6s linear}
+.rc-bars i.cur b{width:100%;animation:rcfill 12s linear}
 @keyframes rcfill{from{width:0}to{width:100%}}
 .rc-close{position:absolute;top:24px;right:14px;z-index:7;background:rgba(0,0,0,.35);color:#fff;border:0;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem}
 .rc-tap{position:absolute;top:0;bottom:0;z-index:4}
@@ -2182,7 +2182,7 @@ function rcShow() {
   cs.forEach((c, i) => c.classList.toggle('show', i === rcIdx));
   [...document.getElementById('rcBars').children].forEach((b, i) => { b.className = i < rcIdx ? 'done' : i === rcIdx ? 'cur' : ''; });
   clearTimeout(rcTimer);
-  if (rcIdx < rcCount - 1) rcTimer = setTimeout(() => rcGo(1), 6000);
+  if (rcIdx < rcCount - 1) rcTimer = setTimeout(() => rcGo(1), 12000);
 }
 function rcGo(d) { rcIdx = Math.max(0, Math.min(rcCount - 1, rcIdx + d)); rcShow(); }
 function closeRecap() { clearTimeout(rcTimer); document.getElementById('rcOverlay').classList.remove('open'); }
